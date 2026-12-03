@@ -55,34 +55,45 @@ export default function ClientWorkSection() {
       {/* Desktop: client index with a live preview */}
       <div className="cw-index">
         <div className="cw-side">
-        <ul className="cw-list">
-          {clientProjects.map((q, i) => (
-            <li key={q.id}>
-              <button
-                type="button"
-                className={`cw-item${i === active ? " is-active" : ""}`}
-                style={accent(q)}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => open(i)}
-              >
-                <span className="cw-item-client">{q.client}</span>
-                <span className="cw-item-project">{q.title}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="cw-hint">Point at a company to preview its main screen. Click to read the full case study.</p>
+          <ul className="cw-list">
+            {clientProjects.map((q, i) => (
+              <li key={q.id}>
+                <button
+                  type="button"
+                  className={`cw-item${i === active ? " is-active" : ""}`}
+                  style={accent(q)}
+                  aria-current={i === active ? "true" : undefined}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onClick={() => open(i)}
+                >
+                  <span className="cw-swatch" aria-hidden="true" />
+                  <span className="cw-item-text">
+                    <span className="cw-item-client">{q.client}</span>
+                    <span className="cw-item-project">{q.title}</span>
+                    <span className="cw-item-cue">Click to open the case study</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="cw-hint">Hover a company to open its preview.</p>
         </div>
 
-        <div className="cw-preview" style={accent(p)}>
-          <div className="cw-shot" key={p.id}>
+        <div className="cw-preview" style={accent(p)} key={p.id}>
+          <div className="cw-shot">
             <Image src={p.image} alt={`${p.title}: illustration of the main screen`} fill
               sizes="(max-width: 1400px) 60vw, 720px" priority />
           </div>
           <div className="cw-preview-body">
+            <p className="cw-preview-client">{p.client}</p>
             <h3 className="cw-title">{p.title}</h3>
             <p className="cw-summary">{p.cardDesc}</p>
+            <ul className="cw-figures">
+              {p.metrics.map((m) => (
+                <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>
+              ))}
+            </ul>
             <dl className="cw-facts">
               <div><dt>Role</dt><dd>{shortRole(p)}</dd></div>
               <div><dt>Timeline</dt><dd>{p.timeline}</dd></div>
@@ -248,7 +259,7 @@ function CaseStudy({ p, index, onClose, onGo }: {
 
         <div className="cs-cta">
           <p>Need software like this for your business? Tell me how your team works today.</p>
-          <button type="button" className="cw-open" onClick={toContact}>Get in touch</button>
+          <button type="button" className="cs-btn" onClick={toContact}>Get in touch</button>
         </div>
 
         <nav className="cs-nav" aria-label="Other case studies">
