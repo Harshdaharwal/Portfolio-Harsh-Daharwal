@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import ClientWorkSection from "./ClientWorkSection";
+import { clientProjects } from "./clientProjects";
 
 /* ─── All project data ─── */
 const projects = [
@@ -180,7 +182,7 @@ const projects = [
 
 type Project = typeof projects[0];
 
-const tabs = ["Workflow", "All Work", "Analytics", "Automation", "Machine Learning", "No-Code"];
+const tabs = ["Workflow", "Scope of Work", "All Work", "Analytics", "Automation", "Machine Learning", "No-Code"];
 
 /* ─── MODAL ─── */
 function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
@@ -414,13 +416,15 @@ export default function BehancePortfolio({ onOpenProfile }: { onOpenProfile?: ()
         {/* Spacer + stats */}
         <div className="bp-tab-count" style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "1.5rem" }}>
           <span style={{ fontSize: "0.7rem", color: "#94a3b8", fontFamily: "'Fira Code',monospace", whiteSpace: "nowrap" }}>
-            {activeTab === "Workflow" ? "10-stage pipeline" : `${filtered.length} projects`}
+            {activeTab === "Workflow" ? "10-stage pipeline" : activeTab === "Scope of Work" ? `${clientProjects.length} client projects` : `${filtered.length} projects`}
           </span>
         </div>
       </div>
 
       {activeTab === "Workflow" ? (
         <WorkflowFlow />
+      ) : activeTab === "Scope of Work" ? (
+        <ClientWorkSection />
       ) : (
         /* ── Masonry Project Grid ── */
         <div id="projects" style={{ padding: "clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3.5vw, 2rem) 3rem", scrollMarginTop: 70 }}>
@@ -476,7 +480,17 @@ export default function BehancePortfolio({ onOpenProfile }: { onOpenProfile?: ()
           <span>Workflow</span>
         </button>
         <button
-          className={activeTab !== "Workflow" ? "active" : ""}
+          className={activeTab === "Scope of Work" ? "active" : ""}
+          aria-label="Clients"
+          onClick={() => {
+            setActiveTab("Scope of Work");
+            setTimeout(() => document.getElementById("scope-of-work")?.scrollIntoView({ behavior: "smooth" }), 60);
+          }}>
+          <span className="bn-ico">💼</span>
+          <span>Clients</span>
+        </button>
+        <button
+          className={activeTab !== "Workflow" && activeTab !== "Scope of Work" ? "active" : ""}
           aria-label="Projects"
           onClick={() => {
             setActiveTab("All Work");
