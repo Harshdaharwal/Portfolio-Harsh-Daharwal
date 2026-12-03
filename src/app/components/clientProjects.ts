@@ -174,7 +174,7 @@ export const clientProjects: ClientProject[] = [
   {
     id: "zeeta",
     title: "Zeeta Task Manager",
-    client: "Electrical-components manufacturer",
+    client: "Zeeta Electronics",
     industry: "Manufacturing (electrical components)",
     category: "On-Premise Task & KPI Platform",
     icon: "⚡",
@@ -194,7 +194,7 @@ export const clientProjects: ClientProject[] = [
       { value: "LAN", label: "On-premise" },
     ],
     overview:
-      "Zeeta Task Manager is a web app for a company that makes electrical components. It runs on the company's own office network (LAN) and brings task assignment, process-coordinator follow-ups, checklists, audits and KPI scoring into one system, with dashboards where every number opens the list behind it.",
+      "Zeeta Task Manager is a web app for Zeeta Electronics, a company that makes electrical components. It runs on the company's own office network (LAN) and brings task assignment, process-coordinator follow-ups, checklists, audits and KPI scoring into one system, with dashboards where every number opens the list behind it.",
     problem:
       "The company tracked tasks, follow-ups, audits and KPIs in many Google Sheets and on paper. Management could not see who was on time and who was delayed. Approvals were done by hand, and every department reported in its own format.",
     solution:
