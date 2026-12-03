@@ -82,7 +82,7 @@ export default function ClientWorkSection() {
 
         <div className="cw-preview" style={accent(p)} key={p.id}>
           <div className="cw-shot">
-            <Image src={p.image} alt={`${p.title}: illustration of the main screen`} fill
+            <Image unoptimized src={p.image} alt={`${p.title}: illustration of the main screen`} fill
               sizes="(max-width: 1400px) 60vw, 720px" priority />
           </div>
           <div className="cw-preview-body">
@@ -111,7 +111,7 @@ export default function ClientWorkSection() {
         {clientProjects.map((q, i) => (
           <li key={q.id} className="cw-entry" style={accent(q)}>
             <div className="cw-shot" onClick={() => open(i)}>
-              <Image src={q.image} alt={`${q.title}: illustration of the main screen`} fill sizes="100vw" />
+              <Image unoptimized src={q.image} alt={`${q.title}: illustration of the main screen`} fill sizes="100vw" />
             </div>
             <p className="cw-entry-client">{q.client}</p>
             <h3 className="cw-title">{q.title}</h3>
@@ -187,7 +187,7 @@ function CaseStudy({ p, index, onClose, onGo }: {
 
         <figure className="cs-figure">
           <div className="cs-figure-img">
-            <Image src={p.image} alt={`${p.title}: illustration of the main screen`} width={800} height={450}
+            <Image unoptimized src={p.image} alt={`${p.title}: illustration of the main screen`} width={800} height={450}
               sizes="(max-width: 900px) 100vw, 820px" style={{ width: "100%", height: "auto", display: "block" }} />
           </div>
           <figcaption>Illustration of the main screen. Real screenshots are shared on request; client data stays private.</figcaption>
