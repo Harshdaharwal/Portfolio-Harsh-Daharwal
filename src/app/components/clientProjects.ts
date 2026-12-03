@@ -3,7 +3,7 @@
    object to `clientProjects`; the cards and case-study view pick it up. */
 
 export type Metric = { value: string; label: string };
-export type FeatureGroup = { icon: string; title: string; items: string[] };
+export type FeatureGroup = { title: string; items: string[] };
 export type Challenge = { problem: string; solution: string };
 export type StackGroup = { label: string; items: string[] };
 
@@ -13,10 +13,8 @@ export type ClientProject = {
   client: string;
   industry: string;
   category: string;
-  icon: string;
   image: string;
   color: string;
-  gradient: string;
   tagline: string;
   cardDesc: string;
   role: string;
@@ -44,10 +42,8 @@ export const clientProjects: ClientProject[] = [
     client: "K.L. Mahajan & Sons (Invincible)",
     industry: "Sports-goods manufacturing & export, India",
     category: "Operations & Workflow Platform",
-    icon: "🏭",
     image: "/images/clients/klm.svg",
     color: "#2563eb",
-    gradient: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#38bdf8 100%)",
     tagline: "One web app that runs a sports-goods exporter's daily operations, from tasks to dispatch.",
     cardDesc:
       "An internal operations app that replaced a maze of Google Sheets. Employees see their own work, department heads see their department, and the owner sees the whole business on one dashboard.",
@@ -68,7 +64,6 @@ export const clientProjects: ClientProject[] = [
       "One web app with one login. Every employee sees their own work, department heads see their department, and the owner sees the whole business on one dashboard. The app reads the existing Google Sheets live, so the team kept working the way they knew, and the app's own data is stored in PostgreSQL.",
     features: [
       {
-        icon: "✅",
         title: "Tasks & Workflows (FMS)",
         items: [
           "Delegation tasks, recurring checklists (daily / weekly / monthly / quarterly), task transfer, approvals, comments and bulk actions",
@@ -78,7 +73,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "📊",
         title: "Performance & Owner View",
         items: [
           "Weekly KRA / KPI score for every employee: planned vs done, on time vs late",
@@ -88,7 +82,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🧵",
         title: "Production & Orders",
         items: [
           "Production & PPC dashboard: planned TAT vs actual for each department (cutting, printing, stitching and more)",
@@ -97,7 +90,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "💰",
         title: "Costing & Payments",
         items: [
           "Master Rate List and cost sheets: create, edit, revise (the earlier version is kept) and delete",
@@ -106,7 +98,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔔",
         title: "People & Notifications",
         items: [
           "Leave tracker with an approver flow, holiday calendar, birthday and festival notices",
@@ -114,7 +105,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔐",
         title: "Security, Access & More",
         items: [
           "JWT login, hashed passwords and self-service password change",
@@ -177,10 +167,8 @@ export const clientProjects: ClientProject[] = [
     client: "Zeeta Electronics",
     industry: "Manufacturing (electrical components)",
     category: "On-Premise Task & KPI Platform",
-    icon: "⚡",
     image: "/images/clients/zeeta.svg",
     color: "#0d9488",
-    gradient: "linear-gradient(135deg,#134e4a 0%,#0d9488 55%,#5eead4 100%)",
     tagline: "A task, approval and KPI platform running on a manufacturer's own office network.",
     cardDesc:
       "A web app on the client's office network that replaced sheets and paper: tasks, PC follow-ups, HOD-approved checklists and Power BI-style dashboards with drill-downs, backed by 400+ automated tests.",
@@ -201,7 +189,6 @@ export const clientProjects: ClientProject[] = [
       "One web app on the company's own network, installed from a single zip file on a Windows server. Tasks, approvals, checklists, leave and KPIs live in one place, Google Sheets stay in sync, and management sees live performance on one-screen dashboards.",
     features: [
       {
-        icon: "✅",
         title: "Task Manager",
         items: [
           "Assign tasks by category (Routine, Project, 5S & TPM) to one or many employees, with daily / weekly / monthly repeat rules",
@@ -211,7 +198,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🧭",
         title: "PC (Process Coordinator) Workflow",
         items: [
           "PC Assignment: find tasks with no PC, assign one, or bulk delete them",
@@ -221,7 +207,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "📊",
         title: "Power BI-style Dashboards",
         items: [
           "One-screen layout: every number and chart opens a drill-down popup",
@@ -232,7 +217,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "☑️",
         title: "Checklists",
         items: [
           "Daily, weekly, monthly, quarterly and yearly checklists by department and doer",
@@ -242,7 +226,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🗂️",
         title: "Admin & People",
         items: [
           "Leave Tracker with approvals and holidays",
@@ -252,7 +235,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔌",
         title: "Integrations & Deployment",
         items: [
           "Google Sheets sync: an \"All Tasks\" sheet syncs tasks and repeat rules; KPI and Zone sheets feed the dashboards",
@@ -328,10 +310,8 @@ export const clientProjects: ClientProject[] = [
     client: "Raabta by Rahul",
     industry: "Jewellery business",
     category: "Mini-ERP & Operations Platform",
-    icon: "💎",
     image: "/images/clients/raabta.svg",
     color: "#be185d",
-    gradient: "linear-gradient(135deg,#831843 0%,#be185d 55%,#f9a8d4 100%)",
     tagline: "A role-based mini-ERP with tasks, workflows, HR onboarding, inventory and automatic reminders.",
     cardDesc:
       "A mini-ERP for a jewellery business that replaced scattered Google Sheets and WhatsApp messages. Tasks, production workflows, a 20-step HR onboarding flow and gold & silver inventory in one role-based app, with automatic reminders so nothing gets missed.",
@@ -352,7 +332,6 @@ export const clientProjects: ClientProject[] = [
       "A role-based web app where every employee sees their own tasks, managers track their department, and admins get company-wide reports, with automatic WhatsApp, email and browser reminders so nothing gets missed.",
     features: [
       {
-        icon: "✅",
         title: "Dashboard & Tasks",
         items: [
           "Live counts of pending, overdue, completed and upcoming tasks, with pie charts and performance scores",
@@ -363,7 +342,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "📊",
         title: "MIS & Employee Records",
         items: [
           "Weekly performance score for every employee",
@@ -372,7 +350,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔄",
         title: "FMS: Production Workflows",
         items: [
           "Multi-step production and order workflows synced live with Google Sheets",
@@ -381,7 +358,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🧑‍💼",
         title: "HR Onboarding (20 steps)",
         items: [
           "Candidate entry with resume, portfolio and intro-video upload (up to 500 MB)",
@@ -390,7 +366,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "💎",
         title: "Gold, Silver & Production Data",
         items: [
           "Gold stock, gold wire stock and silver: IN / OUT entries with purity and karat tracking",
@@ -399,7 +374,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🗂️",
         title: "Admin & Business Tools",
         items: [
           "Leave and holiday management",
@@ -476,10 +450,8 @@ export const clientProjects: ClientProject[] = [
     client: "The Real Estate Hub (TREH), Surat",
     industry: "Real estate: plot sales and investor payments",
     category: "HR + CRM + Sales Business Portal",
-    icon: "🏘️",
     image: "/images/clients/treh.svg",
     color: "#a16207",
-    gradient: "linear-gradient(135deg,#0c0a09 0%,#292524 50%,#ca8a04 100%)",
     tagline: "One login for a real-estate firm's HR, attendance, tasks, property CRM and sales.",
     cardDesc:
       "One web portal for a Surat real-estate firm: selfie + GPS attendance, payroll and HR letters, daily tasks and MIS, an investor CRM with payments and EMIs, and a sales pipeline that turns leads into CRM clients.",
@@ -500,7 +472,6 @@ export const clientProjects: ClientProject[] = [
       "A Node.js and MySQL portal with per-person access control. Staff punch in with a selfie and GPS, plan and review their day, and work their tasks. HR runs payroll and letters on the company letterhead. The CRM became the master copy of every investor, payment and EMI, and Sales moves each lead through the firm's FMS steps until a closed deal becomes a CRM client.",
     features: [
       {
-        icon: "✅",
         title: "Work & Tasks",
         items: [
           "Dashboard with each person's tasks, pending work and alerts on one page",
@@ -511,7 +482,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "📍",
         title: "Attendance & Presence",
         items: [
           "Punch in / out with a selfie and GPS within 150 m of the office, with several punches a day for lunch and site visits",
@@ -522,7 +492,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🧾",
         title: "HR & Payroll",
         items: [
           "Salary structure per person, monthly payroll from attendance, and salary slips",
@@ -533,7 +502,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🏘️",
         title: "Property CRM",
         items: [
           "Master copy of every investor, payment and EMI, imported from the old spreadsheet exactly as written",
@@ -544,7 +512,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "📞",
         title: "Sales Pipeline",
         items: [
           "Today's calls, with one-click call results that schedule the next call",
@@ -555,7 +522,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔗",
         title: "Spreadsheets & Integration",
         items: [
           "Two-way link with the Sales FMS Google Sheet through Apps Script: new leads come in, calls and steps go back",
@@ -632,10 +598,8 @@ export const clientProjects: ClientProject[] = [
     client: "Grover Tex Prints Pvt Ltd",
     industry: "Sales & customer ledger",
     category: "Sales Analytics Dashboard",
-    icon: "📈",
     image: "/images/clients/grover.svg",
     color: "#ea580c",
-    gradient: "linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#fdba74 100%)",
     tagline: "Live sales dashboards built straight on top of the team's Google Sheets.",
     cardDesc:
       "A web app that turns the sales team's Google Sheets into live dashboards: KPIs, trends, top customers and salesman rankings, with role-based access, login approval and a data-entry module. Google Sheets stays the single source of truth.",
@@ -656,7 +620,6 @@ export const clientProjects: ClientProject[] = [
       "A web app that reads the sheets directly and shows live dashboards for sales and performance, with role- and department-based access, an admin-approved login flow, and a data-entry screen that writes straight back to the sheet.",
     features: [
       {
-        icon: "📊",
         title: "Sales Dashboard",
         items: [
           "KPI cards: records, salesmen, customers and total quantity",
@@ -665,7 +628,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🏆",
         title: "Sales Performance",
         items: [
           "Month, week and salesperson filters",
@@ -674,7 +636,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔎",
         title: "Full Data Table",
         items: [
           "Search across every column",
@@ -682,7 +643,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🔐",
         title: "Access & Login Approval",
         items: [
           "Admin, Lite User and User roles, plus department-based access (the Data Entry team sees only the Data Entry module)",
@@ -691,7 +651,6 @@ export const clientProjects: ClientProject[] = [
         ],
       },
       {
-        icon: "🗂️",
         title: "Users, Sheets & Data Entry",
         items: [
           "Admins add users (with role and department) and connect new Google Sheets by pasting a link, all saved back into Google Sheets",

@@ -182,7 +182,7 @@ const projects = [
 
 type Project = typeof projects[0];
 
-const tabs = ["Workflow", "Scope of Work", "All Work", "Analytics", "Automation", "Machine Learning", "No-Code"];
+const tabs = ["Scope of Work", "Workflow", "All Work", "Analytics", "Automation", "Machine Learning", "No-Code"];
 
 /* ─── MODAL ─── */
 function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
@@ -352,7 +352,7 @@ function ProjectCard({ p, onClick, index = 0 }: { p: Project; onClick: () => voi
 
 /* ─── MAIN COMPONENT ─── */
 export default function BehancePortfolio({ onOpenProfile }: { onOpenProfile?: () => void }) {
-  const [activeTab, setActiveTab] = useState("Workflow");
+  const [activeTab, setActiveTab] = useState("Scope of Work");
   const [selected, setSelected] = useState<Project | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -473,13 +473,6 @@ export default function BehancePortfolio({ onOpenProfile }: { onOpenProfile?: ()
       {/* ── Mobile app-style bottom navigation ── */}
       <nav className="app-bottomnav">
         <button
-          className={activeTab === "Workflow" ? "active" : ""}
-          aria-label="Workflow"
-          onClick={() => { setActiveTab("Workflow"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-          <span className="bn-ico">⚡</span>
-          <span>Workflow</span>
-        </button>
-        <button
           className={activeTab === "Scope of Work" ? "active" : ""}
           aria-label="Clients"
           onClick={() => {
@@ -488,6 +481,13 @@ export default function BehancePortfolio({ onOpenProfile }: { onOpenProfile?: ()
           }}>
           <span className="bn-ico">💼</span>
           <span>Clients</span>
+        </button>
+        <button
+          className={activeTab === "Workflow" ? "active" : ""}
+          aria-label="Workflow"
+          onClick={() => { setActiveTab("Workflow"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+          <span className="bn-ico">⚡</span>
+          <span>Workflow</span>
         </button>
         <button
           className={activeTab !== "Workflow" && activeTab !== "Scope of Work" ? "active" : ""}
@@ -793,7 +793,7 @@ function WorkflowFlow() {
         <div style={{ display: "flex", justifyContent: "center", gap: "1rem", marginTop: "2rem", flexWrap: "wrap" }}>
           {[
             { v: "10", l: "Stages", sub: "Discovery → Iterate", c: "#ec4899" },
-            { v: "30+", l: "Projects shipped", sub: "across 2+ years", c: "#8b5cf6" },
+            { v: "30+", l: "Projects shipped", sub: "across 4+ years", c: "#8b5cf6" },
             { v: "70%", l: "Manual effort cut", sub: "avg per client", c: "#0ea5e9" },
             { v: "₹60K+", l: "Yearly savings", sub: "vs traditional ERP", c: "#10b981" },
           ].map(s => (

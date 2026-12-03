@@ -172,7 +172,7 @@ export default function LeftSidebar({ open = false, onClose }: { open?: boolean;
       <div style={{ padding: "1rem 0", borderBottom: "1px solid rgba(148,163,184,0.18)" }}>
         {([
           { label: "Projects Delivered", value: "30+", action: () => { onClose?.(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); } },
-          { label: "Years Experience", value: "2+", action: () => setActiveModal("experience") },
+          { label: "Years Experience", value: "4+", action: () => setActiveModal("experience") },
           { label: "Tools Mastered", value: "15+", action: () => setActiveModal("skills") },
         ] as const).map(s => (
           <div key={s.label} onClick={s.action}
@@ -209,7 +209,7 @@ export default function LeftSidebar({ open = false, onClose }: { open?: boolean;
         <SectionLabel label="About Me" />
         <p style={{ fontSize: "0.68rem", color: "#cbd5e1", lineHeight: 1.65, margin: 0 }}>
           I turn raw data into clear decisions and repetitive work into intelligent automation —
-          2+ years of hands-on delivery across analytics, automation, and machine learning.
+          4+ years of hands-on delivery across analytics, automation, and machine learning.
         </p>
       </div>
 

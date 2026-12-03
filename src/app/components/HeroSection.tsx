@@ -104,7 +104,7 @@ export default function HeroSection() {
           <strong style={{ color: "#0ea5e9" }}>Data Analytics</strong>,{" "}
           <strong style={{ color: "#0369a1" }}>Business Automation</strong>, and{" "}
           <strong style={{ color: "#0284c7" }}>Machine Learning</strong> —{" "}
-          with <strong style={{ color: "#0a1628" }}>30+ projects</strong> and 2+ years of real-world impact.
+          with <strong style={{ color: "#0a1628" }}>30+ projects</strong> and 4+ years of real-world impact.
         </p>
 
         {/* Buttons */}
@@ -127,7 +127,7 @@ export default function HeroSection() {
         {/* Stats */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1rem", maxWidth: 400 }}>
           {[
-            { n: "2+", l: "Years Exp." },
+            { n: "4+", l: "Years Exp." },
             { n: "30+", l: "Projects" },
             { n: "MBA", l: "Data Analytics & Visualization" },
           ].map((s) => (
