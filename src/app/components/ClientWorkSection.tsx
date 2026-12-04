@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { clientProjects, type ClientProject } from "./clientProjects";
 
@@ -8,12 +8,90 @@ type Accent = CSSProperties & { ["--pc"]?: string };
 const accent = (p: ClientProject) => ({ ["--pc"]: p.color }) as Accent;
 const shortRole = (p: ClientProject) => p.role.split(":")[0];
 const builtWith = (p: ClientProject) => p.tags.slice(0, 4).join(", ");
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Counts the leading number of a figure up from zero ("400+", "~24.5K", "150 m") */
+function CountUp({ value }: { value: string }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const m = value.match(/^(~?)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m || reducedMotion()) return;
+    const [, pre, num, post] = m;
+    const target = parseFloat(num);
+    const decimals = num.includes(".") ? 1 : 0;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / 900);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setShown(`${pre}${(target * eased).toFixed(decimals)}${post}`);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{shown}</>;
+}
+
+/* Tilts the preview screen a few degrees toward the pointer */
+const tilt = (e: PointerEvent<HTMLDivElement>) => {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 7}deg`);
+  el.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 7}deg`);
+};
+const untilt = (e: PointerEvent<HTMLDivElement>) => {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
+};
 
 /* ─── SCOPE OF WORK — client index + case study ─── */
 export default function ClientWorkSection() {
   const [active, setActive] = useState(0);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const gliderRef = useRef<HTMLSpanElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const entriesRef = useRef<HTMLUListElement>(null);
+
+  // Slide the coloured box to the active company
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const g = gliderRef.current;
+    if (!wrap || !g) return;
+    const place = () => {
+      const el = itemRefs.current[active];
+      if (!el) return;
+      g.style.transform = `translateY(${el.offsetTop}px)`;
+      g.style.height = `${el.offsetHeight}px`;
+      if (!wrap.classList.contains("has-glider")) {
+        wrap.classList.add("has-glider");
+        requestAnimationFrame(() => g.classList.add("is-ready"));
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [active]);
+
+  // Mobile: cards rise in as they scroll into view
+  useEffect(() => {
+    const ul = entriesRef.current;
+    if (!ul || !("IntersectionObserver" in window) || reducedMotion()) return;
+    ul.classList.add("will-reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.12 });
+    ul.querySelectorAll(".cw-entry").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   const open = (i: number) => {
     lastFocus.current = document.activeElement as HTMLElement | null;
@@ -55,10 +133,13 @@ export default function ClientWorkSection() {
       {/* Desktop: client index with a live preview */}
       <div className="cw-index">
         <div className="cw-side">
+          <div className="cw-listwrap" ref={wrapRef}>
+          <span className="cw-glider" ref={gliderRef} style={accent(p)} aria-hidden="true" />
           <ul className="cw-list">
             {clientProjects.map((q, i) => (
-              <li key={q.id}>
+              <li key={q.id} style={{ ["--i"]: i } as CSSProperties}>
                 <button
+                  ref={(el) => { itemRefs.current[i] = el; }}
                   type="button"
                   className={`cw-item${i === active ? " is-active" : ""}`}
                   style={accent(q)}
@@ -77,11 +158,12 @@ export default function ClientWorkSection() {
               </li>
             ))}
           </ul>
+          </div>
           <p className="cw-hint">Hover a company to open its preview.</p>
         </div>
 
         <div className="cw-preview" style={accent(p)} key={p.id}>
-          <div className="cw-shot">
+          <div className="cw-shot" onPointerMove={tilt} onPointerLeave={untilt}>
             <Image unoptimized src={p.image} alt={`${p.title}: illustration of the main screen`} fill
               sizes="(max-width: 1400px) 60vw, 720px" priority />
           </div>
@@ -90,8 +172,10 @@ export default function ClientWorkSection() {
             <h3 className="cw-title">{p.title}</h3>
             <p className="cw-summary">{p.cardDesc}</p>
             <ul className="cw-figures">
-              {p.metrics.map((m) => (
-                <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>
+              {p.metrics.map((m, k) => (
+                <li key={m.label} style={{ ["--k"]: k } as CSSProperties}>
+                  <b><CountUp value={m.value} /></b><span>{m.label}</span>
+                </li>
               ))}
             </ul>
             <dl className="cw-facts">
@@ -107,7 +191,7 @@ export default function ClientWorkSection() {
       </div>
 
       {/* Mobile and narrow screens: one entry per client */}
-      <ul className="cw-entries">
+      <ul className="cw-entries" ref={entriesRef}>
         {clientProjects.map((q, i) => (
           <li key={q.id} className="cw-entry" style={accent(q)}>
             <div className="cw-shot" onClick={() => open(i)}>
@@ -163,7 +247,7 @@ function CaseStudy({ p, index, onClose, onGo }: {
 
   return createPortal(
     <div ref={overlay} className="cs-overlay" role="dialog" aria-modal="true" aria-labelledby="cs-title" style={accent(p)}>
-      <article className="cs">
+      <article className="cs" key={p.id}>
         <div className="cs-bar">
           <span className="cs-bar-title">{p.title}</span>
           <button ref={closeBtn} type="button" className="cs-close" onClick={onClose} aria-label="Close case study">

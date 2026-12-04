@@ -1429,7 +1429,31 @@ body {
   box-shadow: 0 40px 90px -40px rgba(10, 4, 40, 0.95);
 }
 .cw-side { display: flex; flex-direction: column; min-width: 0; }
-.cw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cw-listwrap { position: relative; }
+.cw-list { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cw-list li { animation: cwSlide 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(0.35s + var(--i) * 0.07s); }
+.cw-glider {
+  position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 0;
+  border-radius: 14px; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--pc) 78%, #000);
+  box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--pc) 85%, transparent);
+}
+.cw-glider.is-ready {
+  opacity: 1;
+  transition:
+    transform 0.42s cubic-bezier(0.3, 0.9, 0.25, 1),
+    height 0.42s cubic-bezier(0.3, 0.9, 0.25, 1),
+    background-color 0.42s ease,
+    box-shadow 0.42s ease,
+    opacity 0.2s ease;
+}
+.cw-glider::after {
+  content: '';
+  position: absolute; top: 50%; right: -7px;
+  width: 14px; height: 14px; border-radius: 2px;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
 .cw-item {
   position: relative;
   display: flex; align-items: flex-start; gap: 0.85rem;
@@ -1439,7 +1463,6 @@ body {
   background: transparent; color: var(--text); font: inherit;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.cw-item:hover { background: var(--panel-2); }
 .cw-swatch {
   flex-shrink: 0; width: 12px; height: 12px; margin-top: 0.38rem;
   border-radius: 4px; background: var(--pc);
@@ -1458,17 +1481,9 @@ body {
   font-size: 0.76rem; font-weight: 600; color: rgba(255, 255, 255, 0.88);
   opacity: 0; transition: opacity 0.2s ease;
 }
-.cw-item.is-active {
-  background: color-mix(in srgb, var(--pc) 78%, #000);
-  box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--pc) 85%, transparent);
-}
-.cw-item.is-active::after {
-  content: '';
-  position: absolute; top: 50%; right: -7px;
-  width: 14px; height: 14px; border-radius: 2px;
-  background: inherit;
-  transform: translateY(-50%) rotate(45deg);
-}
+/* Fallback before the glider is measured */
+.cw-listwrap:not(.has-glider) .cw-item.is-active { background: color-mix(in srgb, var(--pc) 78%, #000); }
+.cw-swatch, .cw-item-project { transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; }
 .cw-item.is-active .cw-swatch { background: #ffffff; box-shadow: none; }
 .cw-item.is-active .cw-item-project { color: rgba(255, 255, 255, 0.82); }
 .cw-item.is-active .cw-item-cue { opacity: 1; }
@@ -1481,9 +1496,30 @@ body {
   background: var(--panel-2);
   border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent);
   border-radius: 16px;
-  animation: cwOpen 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cwOpen 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-@keyframes cwOpen { from { opacity: 0; transform: translateX(-10px) scale(0.985); } }
+.cw-preview > .cw-shot {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  animation: cwShot 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.cw-preview > .cw-shot:hover { box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--pc) 90%, transparent); }
+.cw-preview-body > * { animation: cwUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.cw-preview-body > :nth-child(1) { animation-delay: 0.08s; }
+.cw-preview-body > :nth-child(2) { animation-delay: 0.12s; }
+.cw-preview-body > :nth-child(3) { animation-delay: 0.16s; }
+.cw-preview-body > :nth-child(4) { animation: none; }
+.cw-preview-body > :nth-child(5) { animation-delay: 0.3s; }
+.cw-preview-body > :nth-child(6) { animation-delay: 0.34s; }
+.cw-figures li { animation: cwUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(0.2s + var(--k) * 0.06s); }
+@keyframes cwOpen { from { opacity: 0; transform: translateX(-12px) scale(0.985); } }
+@keyframes cwShot { from { opacity: 0; transform: perspective(900px) translateY(10px) scale(0.96) rotateX(6deg); } }
+@keyframes cwUp { from { opacity: 0; transform: translateY(10px); } }
+@keyframes cwRise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes cwSlide { from { opacity: 0; transform: translateX(-16px); } }
+.cw-h2 { animation: cwRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.cw-lede { animation: cwRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s backwards; }
+.cw-index, .cw-entries { animation: cwRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s backwards; }
 .cw-shot {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border-radius: 12px; background: var(--pc);
@@ -1530,6 +1566,7 @@ body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .cw-open:hover { background: color-mix(in srgb, var(--pc) 78%, #000); color: #ffffff; }
+.cw-open:active { transform: scale(0.98); }
 .cw-open:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 
 /* Stacked cards (mobile + narrow) */
@@ -1548,6 +1585,12 @@ body {
 .cw-entry .cw-facts { grid-template-columns: 1fr 1fr; margin-bottom: 1.1rem; }
 .cw-entry .cw-open { width: calc(100% - 0.6rem); padding: 0.85rem 1rem; }
 
+.cw-entries.will-reveal .cw-entry {
+  opacity: 0; transform: translateY(28px) scale(0.98);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cw-entries.will-reveal .cw-entry.is-in { opacity: 1; transform: none; }
+
 .cw-foot { color: #ddd6fb; font-size: 0.82rem; margin: 1rem 0 0; }
 
 @container (min-width: 760px) {
@@ -1556,11 +1599,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cw-preview { animation: none; }
-  .cw-item, .cw-item-cue, .cw-open { transition: none; }
+  .cw-h2, .cw-lede, .cw-index, .cw-entries, .cw-list li, .cw-preview,
+  .cw-preview > .cw-shot, .cw-preview-body > *, .cw-figures li, .cs { animation: none; }
+  .cw-glider.is-ready, .cw-item, .cw-item-cue, .cw-open, .cw-preview > .cw-shot { transition: none; }
+  .cw-preview > .cw-shot { transform: none; }
 }
 
 /* Case study sheet */
+@keyframes csUp { from { opacity: 0; transform: translateY(48px); } }
 .cs-overlay {
   position: fixed; inset: 0; z-index: 1000;
   overflow-y: auto; overscroll-behavior: contain;
@@ -1570,6 +1616,7 @@ body {
   animation: fadeIn 0.2s ease;
 }
 .cs {
+  animation: csUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   width: 100%; max-width: 860px; min-height: 100vh;
   background: #ffffff; color: var(--ink);
   padding: 0 clamp(1.1rem, 5vw, 3rem) 3rem;
